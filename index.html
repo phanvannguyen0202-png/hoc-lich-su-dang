@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Sử Đảng CSVN - 150 Câu (Chuẩn Đáp Án Mới Nhất) | Cyber-Neon</title>
+  <style>
+    :root {
+      --bg: #05050d;
+      --card-bg: rgba(14, 17, 34, 0.88);
+      --neon-cyan: #00f3ff;
+      --neon-pink: #ff007f;
+      --neon-green: #00ff66;
+      --neon-red: #ff3366;
+      --neon-yellow: #ffe600;
+      --neon-purple: #bd00ff;
+      --text: #f0f6fc;
+      --text-muted: #8b9bb4;
+      --glow-cyan: 0 0 10px rgba(0, 243, 255, 0.4), 0 0 20px rgba(0, 243, 255, 0.2);
+      --glow-pink: 0 0 10px rgba(255, 0, 127, 0.4), 0 0 20px rgba(255, 0, 127, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 243, 255, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 50% 120%, rgba(255, 0, 127, 0.12), transparent);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .container { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 20px; }
+    .header-card, .quiz-card, .history-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--glow-cyan);
+      backdrop-filter: blur(10px);
+    }
+    .header-title {
+      font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan);
+      margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+    .select-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, input[type="number"], button {
+      background-color: rgba(5, 5, 13, 0.9); color: var(--text);
+      border: 1px solid var(--neon-cyan); padding: 8px 12px; border-radius: 6px; font-size: 14px; outline: none; transition: all 0.25s ease;
+    }
+    select:focus, input[type="number"]:focus { border-color: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); }
+    button {
+      background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan);
+      font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    button:hover { background: var(--neon-cyan); color: #000; box-shadow: var(--glow-cyan); }
+    button.btn-pink { color: var(--neon-pink); border-color: var(--neon-pink); }
+    button.btn-pink:hover { background: var(--neon-pink); color: #fff; box-shadow: var(--glow-pink); }
+    button.btn-purple { color: var(--neon-purple); border-color: var(--neon-purple); }
+    button.btn-purple:hover { background: var(--neon-purple); color: #fff; box-shadow: 0 0 12px rgba(189, 0, 255, 0.5); }
+    .toggles-container { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .switch-group { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--neon-cyan); font-weight: 600; cursor: pointer; user-select: none; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(255, 255, 255, 0.1); border: 1px solid var(--neon-cyan); transition: .3s; border-radius: 20px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px;
+      background-color: var(--neon-cyan); transition: .3s; border-radius: 50%; box-shadow: 0 0 6px var(--neon-cyan);
+    }
+    input:checked + .slider { background-color: rgba(255, 0, 127, 0.25); border-color: var(--neon-pink); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); }
+    .stats-bar {
+      display: flex; justify-content: space-between; color: var(--neon-yellow); font-size: 14px;
+      margin-top: 14px; border-top: 1px dashed rgba(0, 243, 255, 0.25); padding-top: 12px; font-family: monospace; flex-wrap: wrap; gap: 8px;
+    }
+    .shortcuts-hint { font-size: 12px; color: var(--neon-pink); margin-top: 6px; text-shadow: 0 0 4px rgba(255, 0, 127, 0.4); }
+    .question-title { font-size: 18px; font-weight: 600; line-height: 1.6; margin-bottom: 18px; color: #ffffff; border-left: 4px solid var(--neon-pink); padding-left: 12px; }
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      background-color: rgba(5, 5, 13, 0.8); border: 1px solid rgba(0, 243, 255, 0.25); border-radius: 8px;
+      padding: 14px 18px; color: var(--text); text-align: left; cursor: pointer; display: flex; align-items: center;
+      gap: 14px; font-size: 15px; transition: all 0.2s ease; text-transform: none; letter-spacing: normal; font-weight: 400;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.3); transform: translateX(4px); background-color: rgba(0, 243, 255, 0.08); color: #fff; }
+    .opt-tag {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px;
+      border-radius: 4px; background-color: rgba(0, 243, 255, 0.1); border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan); font-weight: bold; font-size: 13px; flex-shrink: 0;
+    }
+    .option-btn.selected-correct { background-color: rgba(0, 255, 102, 0.12); border-color: var(--neon-green); color: var(--neon-green); box-shadow: 0 0 10px rgba(0, 255, 102, 0.4); }
+    .option-btn.selected-correct .opt-tag { background: var(--neon-green); color: #000; border-color: var(--neon-green); }
+    .option-btn.selected-wrong { background-color: rgba(255, 51, 102, 0.12); border-color: var(--neon-red); color: var(--neon-red); box-shadow: 0 0 10px rgba(255, 51, 102, 0.4); }
+    .option-btn.selected-wrong .opt-tag { background: var(--neon-red); color: #fff; border-color: var(--neon-red); }
+    .option-btn.show-truth { border-color: var(--neon-green); box-shadow: inset 0 0 8px rgba(0, 255, 102, 0.2); }
+    .explanation-box {
+      margin-top: 18px; padding: 14px; background: rgba(0, 243, 255, 0.05); border-left: 4px solid var(--neon-cyan);
+      border-radius: 4px; font-size: 14px; display: none; line-height: 1.5;
+    }
+    .nav-actions { display: flex; justify-content: space-between; margin-top: 22px; gap: 12px; }
+    .history-card { border-color: rgba(255, 0, 127, 0.4); box-shadow: var(--glow-pink); }
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .history-header h3 { font-size: 16px; color: var(--neon-pink); text-transform: uppercase; letter-spacing: 1px; }
+    .table-wrapper { max-height: 240px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    th { color: var(--neon-cyan); text-transform: uppercase; font-size: 12px; background: rgba(0, 0, 0, 0.3); position: sticky; top: 0; }
+    td.score-high { color: var(--neon-green); font-weight: bold; }
+    td.score-low { color: var(--neon-red); font-weight: bold; }
+    .empty-history { text-align: center; color: var(--text-muted); padding: 16px; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="header-title">
+        <span>⚡ Lịch Sử Đảng CSVN - 150 Câu (Chuẩn Mới Nhất)</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btn-review-wrong" class="btn-purple" title="Tập hợp các câu bạn từng làm sai thành 1 đề riêng">Ôn Câu Sai (<span id="wrong-count-badge">0</span>)</button>
+          <button id="btn-finish-exam" class="btn-pink">Nộp Đề &amp; Lưu Lịch Sử</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="select-group">
+          <label for="lesson-select">Bộ đề:</label>
+          <select id="lesson-select">
+            <option value="all">Tất cả 3 Chương (150 câu)</option>
+            <option value="1">Chương 1: 1930 - 1945 (50 câu đầu)</option>
+            <option value="2">Chương 2: 1945 - 1975 (50 câu đầu)</option>
+            <option value="3">Chương 3: 1975 - Nay (50 câu đầu)</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label for="random-count">Số câu Random:</label>
+          <input type="number" id="random-count" min="1" max="150" placeholder="VD: 40" style="width: 75px;">
+          <button id="btn-start-random">Random</button>
+          <button id="btn-start-lesson">Làm Đề</button>
+        </div>
+        <div class="toggles-container">
+          <div class="switch-group" title="Xáo trộn thứ tự các câu hỏi">
+            <label class="switch">
+              <input type="checkbox" id="shuffle-questions-toggle">
+              <span class="slider"></span>
+            </label>
+            <span>Đảo câu hỏi</span>
+          </div>
+          <div class="switch-group" title="Xáo trộn vị trí A, B, C, D của từng câu">
+            <label class="switch">
+              <input type="checkbox" id="shuffle-options-toggle">
+              <span class="slider"></span>
+            </label>
+            <span>Đảo đáp án</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="stat-exam-name">Đang làm: Tất cả 3 Chương (150 câu)</span>
+        <span id="stat-progress">Câu: 0/0 (Đã làm: 0)</span>
+        <span id="stat-score">Đúng: 0 | Sai: 0 (0%)</span>
+      </div>
+      <div class="shortcuts-hint">
+        Phím tắt: [1 / 2 / 3 / 4] chọn A / B / C / D | [←] Câu trước | [→] Câu tiếp theo
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="question-title" id="q-title">Đang nạp câu hỏi...</div>
+      <div class="options-list" id="opts-container"></div>
+      <div class="explanation-box" id="explain-box"></div>
+      <div class="nav-actions">
+        <button id="btn-prev">← Câu trước</button>
+        <button id="btn-next">Câu tiếp →</button>
+      </div>
+    </div>
+
+    <div class="history-card">
+      <div class="history-header">
+        <h3>📊 Lịch Sử Các Lần Làm Đề</h3>
+        <button id="btn-clear-history" style="font-size: 11px; padding: 4px 8px; border-color: var(--neon-red); color: var(--neon-red);">Xóa Lịch Sử</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>Lần</th>
+              <th>Thời gian</th>
+              <th>Tên Đề</th>
+              <th>Số Câu</th>
+              <th>Đúng / Sai</th>
+              <th>Tỉ Lệ</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="6" class="empty-history">Chưa có lịch sử làm đề nào được lưu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rawBankData = [[1, "[Ch1] Câu 1: Cuối thế kỷ 19 đầu thế kỷ XX nguy cơ nào do các nước đế quốc gây ra chi phối trực tiếp đến lịch sử của nhiều nước Châu Á, Châu Phi, trong đó có Việt Nam?", ["Sự phát triển vượt bậc của nền kinh tế", "Sự hình thành các tổ chức độc quyền", "Tăng cường xâm lược thuộc địa", "Chuẩn bị chiến tranh để chia lại thị trường thế giới"], 2], [1, "[Ch1] Câu 2: Năm 1923, Nguyễn Phan Long, Bùi Quang Chiêu đã thành lập tổ chức chính trị nào để tập hợp quần chúng đấu tranh?", ["Việt Nam Quốc dân Đảng", "Đảng Thanh niên", "Đảng lập pháp", "Đảng Lập hiến"], 3], [1, "[Ch1] Câu 3: Thời gian thực dân Pháp tiến hành khai thác thuộc địa lần thứ nhất ở Việt Nam khi nào?", ["1858-1884", "1884-1896", "1896-1913", "1914-1918"], 2], [1, "[Ch1] Câu 4: Trong đợt khai thác thuộc địa lần thứ nhất của thực dân Pháp ở nước ta có giai cấp mới nào được hình thành?", ["Giai cấp tư sản", "Giai cấp tư sản và công nhân", "Giai cấp công nhân", "Giai cấp tiểu tư sản"], 2], [1, "[Ch1] Câu 5: Trước Chiến tranh thế giới thứ nhất, ở Việt Nam có những giai cấp, tầng lớp nào?", ["Địa chủ phong kiến và nông dân", "Địa chủ phong kiến, nông dân, tư sản, tiểu tư sản và công nhân", "Địa chủ phong kiến, nông dân và công nhân", "Địa chủ phong kiến, nông dân và tiểu tư sản"], 1], [1, "[Ch1] Câu 6: Dưới chế độ thực dân phong kiến, giai cấp nông dân Việt Nam có yêu cầu bức thiết nhất là gì?", ["Độc lập dân tộc", "Ruộng đất", "Quyền bình đẳng nam, nữ", "Được giảm tô, giảm tức"], 0], [1, "[Ch1] Câu 7: Chọn phương án đúng nhất: Mâu thuẫn cơ bản và chủ yếu ở Việt Nam đầu thế kỷ XX là mâu thuẫn nào?", ["Mâu thuẫn giữa giai cấp nông dân với giai cấp địa chủ phong kiến", "Mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản", "Mâu thuẫn giữa công nhân và nông dân với đế quốc và phong kiến", "Mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc xâm lược và tay sai của chúng"], 3], [1, "[Ch1] Câu 8: Đặc điểm nổi bật ra đời của giai cấp công nhân Việt Nam như thế nào?", ["Ra đời trước giai cấp tư sản, trong cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp", "Phần lớn xuất thân từ nông dân", "Chịu sự áp bức và bóc lột của đế quốc, phong kiến và tư sản", "Cả A, B và C"], 3], [1, "[Ch1] Câu 9: Chọn đáp án đúng nhất: Những giai cấp bị trị ở Việt Nam dưới chế độ thuộc địa của đế quốc Pháp là:", ["Công nhân và nông dân", "Công nhân, nông dân, tiểu tư sản", "Công nhân, nông dân, tiểu tư sản, tư sản dân tộc", "Công nhân, nông dân, tiểu tư sản, tư sản dân tộc, địa chủ vừa và nhỏ"], 3], [1, "[Ch1] Câu 10: Khi nào phong trào công nhân Việt Nam hoàn toàn trở thành một phong trào tự giác?", ["Năm 1920 (tổ chức công hội ở Sài Gòn được thành lập)", "Năm 1925 (cuộc bãi công Ba Son)", "Năm 1929 (sự ra đời ba tổ chức cộng sản)", "Năm 1930 (Đảng Cộng sản Việt Nam ra đời)"], 3], [1, "[Ch1] Câu 11: Nguyễn Ái Quốc lựa chọn con đường giải phóng dân tộc theo khuynh hướng chính trị vô sản vào thời gian nào?", ["1917", "1918", "1919", "1920"], 3], [1, "[Ch1] Câu 12: Hội Việt Nam Cách mạng Thanh niên đã làm gì để truyền bá mạnh mẽ chủ nghĩa Mác-Lênin vào Việt Nam?", ["Bí mật đưa tác phẩm Đường cách mệnh của Nguyễn Ái Quốc về nước", "Đưa báo Thanh niên về nước", "Thực hiện chủ trương “vô sản hóa”", "Đưa lý luận giải phóng dân tộc của Nguyễn Ái Quốc về nước"], 2], [1, "[Ch1] Câu 13: Báo Đời sống Công nhân là của tổ chức nào?", ["Đảng Xã hội Pháp", "Đảng Cộng sản Pháp", "Tổng Liên đoàn Lao động Pháp", "Hội Liên hiệp thuộc địa"], 2], [1, "[Ch1] Câu 14: Hội Liên hiệp thuộc địa được thành lập vào năm nào?", ["1920", "1921", "1923", "1924"], 1], [1, "[Ch1] Câu 15: Nguyễn Ái Quốc đã đọc Sơ thảo lần thứ nhất Luận cương về vấn đề dân tộc và vấn đề thuộc địa khi nào? Ở đâu?", ["7/1920 - Liên Xô", "7/1920 - Pháp", "7/1920 - Quảng Châu (Trung Quốc)", "8/1920 - Trung Quốc"], 1], [1, "[Ch1] Câu 16: Sự kiện gắn với hoạt động của Nguyễn Ái Quốc ở Liên Xô đó là:", ["Bỏ phiếu tán thành Quốc tế thứ III", "Dự đại hội lần thứ 5 của Quốc tế Cộng sản", "Dự đại hội lần thứ 7 của Quốc tế Cộng sản", "Viết tác phẩm Bản án chế độ thực dân Pháp"], 1], [1, "[Ch1] Câu 17: Việt Nam Quang Phục hội chuyển hướng về hoạt động trong nước Việt Nam từ khi:", ["Chiến tranh thế giới thứ nhất bùng nổ", "Chiến tranh thế giới bước vào giai đoạn quyết liệt", "Việt Nam bị ảnh hưởng nặng nề của chiến tranh thế giới thứ nhất", "Chiến tranh thế giới thứ nhất kết thúc"], 1], [1, "[Ch1] Câu 18: Sự kiện nào được Nguyễn Ái Quốc đánh giá “như chim én nhỏ báo hiệu mùa Xuân”?", ["Cách mạng tháng Mười Nga bùng nổ và thắng lợi", "Sự thành lập Đảng Cộng sản Pháp", "Vụ mưu sát tên toàn quyền Méclanh của Phạm Hồng Thái", "Sự thành lập Hội Việt Nam Cách mạng Thanh niên"], 2], [1, "[Ch1] Câu 19: Phong trào đòi trả tự do cho cụ Phan Bội Châu diễn ra sôi nổi năm nào?", ["1924", "1925", "1926", "1927"], 1], [1, "[Ch1] Câu 20: Nguyễn Ái Quốc từ Liên Xô về Quảng Châu (Trung Quốc) vào thời gian nào?", ["12/1924", "12/1925", "11/1924", "10/1924"], 2], [1, "[Ch1] Câu 21: Hội Việt Nam Cách mạng Thanh niên thực hiện chủ trương “vô sản hóa” khi nào?", ["Cuối năm 1926 đầu năm 1927", "Cuối năm 1927 đầu năm 1928", "Cuối năm 1928 đầu năm 1929", "Cuối năm 1929 đầu năm 1930"], 2], [1, "[Ch1] Câu 22: Tên chính thức của tổ chức này được đặt tại Đại hội lần thứ nhất ở Quảng Châu (tháng 5-1929) là gì?", ["Việt Nam Thanh niên cách mạng đồng chí Hội", "Hội Việt Nam cách mạng đồng minh", "Hội Việt Nam độc lập đồng minh", "Hội Việt Nam Cách mạng Thanh niên"], 3], [1, "[Ch1] Câu 23: Việt Nam Quốc dân Đảng được thành lập vào thời gian nào?", ["12/1927", "11/1926", "8/1925", "7/1925"], 0], [1, "[Ch1] Câu 24: Ai là người đã tham gia sáng lập Việt Nam Quốc dân Đảng 1927?", ["Tôn Quang Phiệt", "Trần Huy Liệu", "Phạm Tuấn Tài", "Phan Bội Châu"], 2], [1, "[Ch1] Câu 25: Khởi nghĩa Yên Bái nổ ra vào thời gian nào?", ["9-2-1930", "9-3-1930", "3-2-1930", "9-3-1931"], 0], [1, "[Ch1] Câu 26: Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam?", ["Hội Việt Nam Cách mạng Thanh niên", "Đông Dương Cộng sản Đảng", "An Nam Cộng sản Đảng", "Đông Dương Cộng sản Liên đoàn"], 1], [1, "[Ch1] Câu 27: Chi bộ cộng sản đầu tiên ở Việt Nam được thành lập khi nào?", ["Cuối tháng 3/1929", "Đầu tháng 3/1929", "4/1929", "5/1929"], 0], [1, "[Ch1] Câu 28: Chi bộ cộng sản đầu tiên gồm mấy đảng viên? Ai làm bí thư chi bộ?", ["5 đảng viên - Bí thư Trịnh Đình Cửu", "6 đảng viên - Bí thư Ngô Gia Tự", "7 đảng viên - Bí thư Trịnh Đình Cửu", "7 đảng viên - Bí thư Trần Văn Cung"], 3], [1, "[Ch1] Câu 29: Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng được ra đời từ tổ chức tiền thân nào?", ["Tân Việt Cách mạng Đảng", "Hội Việt Nam Cách mạng Thanh niên", "Việt Nam Cách mạng đồng chí Hội", "Cả A, B và C"], 1], [1, "[Ch1] Câu 30: Đông Dương Cộng sản Liên đoàn hợp nhất vào Đảng Cộng sản Việt Nam khi nào?", ["22/2/1930", "24/2/1930", "24/2/1931", "20/2/1931"], 1], [1, "[Ch1] Câu 31: Quan hệ giữa Tân Việt Cách mạng Đảng và Hội Việt Nam Cách mạng Thanh niên là:", ["Tân Việt cử người sang dự các lớp huấn luyện của Thanh niên", "Tân Việt vận động hợp nhất với Thanh niên", "Hội Việt Nam Cách mạng Thanh niên vận động hợp nhất với Tân Việt", "Tân Việt cử người sang dự các lớp huấn luyện của Thanh niên và vận động hợp nhất với Thanh niên"], 3], [1, "[Ch1] Câu 32: Các cuộc khởi nghĩa trong phong trào Cần Vương ở Việt Nam cuối thế kỷ XIX, cuộc khởi nghĩa diễn ra lâu nhất là:", ["Khởi nghĩa Hùng Lĩnh", "Khởi nghĩa Ba Đình", "Khởi nghĩa Bãi Sậy", "Khởi nghĩa Hương Khê"], 3], [1, "[Ch1] Câu 33: Thành phần lãnh đạo phong trào yêu nước chống Pháp ở Việt Nam đầu thế kỷ XX là:", ["Văn thân sĩ phu phong kiến yêu nước", "Tầng lớp Nho học trẻ đang trên con đường tư sản hóa", "Các sĩ phu yêu nước theo khuynh hướng phong kiến", "Những nhà yêu nước đã thức tỉnh với thời cuộc"], 1], [1, "[Ch1] Câu 34: Ở Việt Nam, giai cấp có trước khi thực dân Pháp tiến hành khai thác thuộc địa là:", ["Giai cấp nông dân, địa chủ phong kiến", "Giai cấp nông dân, địa chủ phong kiến, thợ thủ công", "Giai cấp nông dân, địa chủ phong kiến, tư sản dân tộc", "Giai cấp nông dân, địa chủ phong kiến, công nhân"], 0], [1, "[Ch1] Câu 35: Tổ chức Đông Dương Cộng sản Đảng được thành lập vào thời gian nào?", ["6/1927", "6/1928", "6/1929", "5/1929"], 2], [1, "[Ch1] Câu 36: Tổ chức An Nam Cộng sản Đảng được thành lập vào thời gian nào?", ["6/1927", "6/1928", "8/1929", "7/1929"], 2], [1, "[Ch1] Câu 37: Tổ chức Đông Dương Cộng sản Liên đoàn được thành lập vào thời gian nào?", ["7/1927", "1/1930", "2/1930", "3/1930"], 1], [1, "[Ch1] Câu 38: Thời gian ra bản Tuyên đạt nêu rõ việc thành lập Đông Dương Cộng sản Liên đoàn?", ["7-1929", "9-1929", "10-1929", "1-1930"], 1], [1, "[Ch1] Câu 39: Ban Thường vụ Trung ương Đảng ra Quyết nghị chấp nhận Đông Dương Cộng sản Liên đoàn là một bộ phận của Đảng Cộng sản Việt Nam vào thời gian nào?", ["22-2-1930", "20-2-1930", "24-2-1930", "22-3-1930"], 2], [1, "[Ch1] Câu 40: Do đâu Nguyễn Ái Quốc đã triệu tập và chủ trì Hội nghị thành lập Đảng đầu năm 1930?", ["Được sự ủy nhiệm của Quốc tế Cộng sản", "Nhận được chỉ thị của Quốc tế Cộng sản", "Sự chủ động của Nguyễn Ái Quốc", "Các tổ chức cộng sản trong nước đề nghị"], 2], [1, "[Ch1] Câu 41: Đại biểu các tổ chức cộng sản nào đã tham dự Hội nghị thành lập Đảng đầu năm 1930?", ["Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn", "Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng", "An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn", "Đông Dương Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn"], 1], [1, "[Ch1] Câu 42: Phong trào do Việt Nam Quốc dân Đảng khởi xướng thuộc khuynh hướng nào trong các khuynh hướng sau?", ["Phong trào yêu nước theo khuynh hướng Cần Vương", "Phong trào yêu nước theo khuynh hướng phong kiến", "Phong trào yêu nước theo khuynh hướng dân chủ tư sản", "Phong trào yêu nước theo khuynh hướng vô sản"], 2], [1, "[Ch1] Câu 43: Hội nghị Hợp nhất thành lập Đảng CSVN (3/2/1930) thông qua các văn kiện nào sau đây:", ["Chánh cương vắn tắt", "Sách lược vắn tắt", "Điều lệ vắn tắt và Chương trình vắn tắt", "Cả A, B và C"], 3], [1, "[Ch1] Câu 44: Nội dung nào sau đây nằm trong Cương lĩnh đầu tiên của Đảng?", ["Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam hoàn toàn độc lập.", "Tư sản dân quyền cách mạng là thời kỳ dự bị để làm xã hội cách mạng.", "Chỉ có giải phóng giai cấp vô sản thì mới giải phóng được dân tộc.", "Đảng có vững cách mạng mới thành công."], 0], [1, "[Ch1] Câu 45: Cương lĩnh đầu tiên của Đảng đã xác định mục tiêu chiến lược của cách mạng Việt Nam là gì?", ["Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.", "Xây dựng một nước Việt Nam dân giàu, nước mạnh xã hội công bằng, dân chủ và văn minh.", "Cách mạng tư sản dân quyền - phản đế và điền địa - lập chính quyền của công nông bằng hình thức Xô viết, để dự bị điều kiện đi tới cách mạng xã hội chủ nghĩa.", "Cả A và B."], 0], [1, "[Ch1] Câu 46: Sau Hội nghị thành lập Đảng, Ban Chấp hành Trung ương lâm thời của Đảng được thành lập do ai đứng đầu?", ["Hà Huy Tập", "Trần Phú", "Lê Hồng Phong", "Trịnh Đình Cửu"], 3], [1, "[Ch1] Câu 47: Vào thời điểm nào Nguyễn Ái Quốc gửi Quốc tế Cộng sản bản Báo cáo về việc thành lập Đảng Cộng sản Việt Nam?", ["Ngày 8-2-1930", "Ngày 10-2-1920", "Ngày 18-2-1930", "Ngày 28-2-1930"], 2], [1, "[Ch1] Câu 48: Văn kiện nào của Đảng đặt nhiệm vụ chống đế quốc lên hàng đầu?", ["Chính cương vắn tắt, Sách lược vắn tắt do Hội nghị thành lập Đảng thông qua", "Luận cương chính trị tháng 10-1930 (Dự án cương lĩnh để thảo luận trong Đảng)", "Thư của Trung ương gửi cho các cấp đảng bộ (12-1930)", "Nghị quyết Đại hội lần thứ nhất của Đảng (3-1935)"], 0], [1, "[Ch1] Câu 49: Trong các điểm sau, chỉ rõ điểm khác nhau giữa Cương lĩnh chính trị đầu tiên của Đảng và Luận cương chính trị tháng 10-1930 là:", ["Phương hướng chiến lược của cách mạng", "Chủ trương tập hợp lực lượng cách mạng", "Vai trò lãnh đạo cách mạng", "Phương pháp cách mạng"], 1], [1, "[Ch1] Câu 50: Văn kiện nào của Đảng nhấn mạnh “vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền”?", ["Chính cương vắn tắt, Sách lược vắn tắt", "Chỉ thị thành lập Hội phản đế đồng minh (18-11-1930)", "Luận cương chính trị tháng 10-1930", "Chung quanh vấn đề chính sách mới của Đảng (10-1936)"], 2], [2, "[Ch2] Câu 1: Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến vào thời điểm nào?", ["Đêm ngày 18-9-1946", "Đêm ngày 19-12-1946", "Ngày 20-12-1946", "Ngày 2-9-1945"], 1], [2, "[Ch2] Câu 2: Quân đội Đồng minh nào dưới danh nghĩa giải giáp quân Nhật kéo vào Việt Nam từ vĩ tuyến 16 trở ra Bắc?", ["Pháp", "Anh", "Trung Hoa Dân Quốc", "Mỹ"], 2], [2, "[Ch2] Câu 3: Hội nghị Ban Thường vụ Trung ương Đảng họp mở rộng quyết định phát động cuộc kháng chiến toàn quốc họp vào thời gian nào?", ["Ngày 18-12-1946", "Ngày 19-12-1946", "Ngày 20-12-1946", "Ngày 22-12-1946"], 1], [2, "[Ch2] Câu 4: Quân đội Đồng minh nào dưới đây dưới danh nghĩa giải giáp quân Nhật kéo vào nước Việt Nam từ vĩ tuyến 16 trở vào Nam?", ["Pháp", "Anh", "Trung Hoa Dân Quốc", "Mỹ"], 1], [2, "[Ch2] Câu 5: Cuộc tổng giao chiến lịch sử mở đầu của kháng chiến chống thực dân Pháp của quân và dân ta ở Hà Nội đã diễn ra trong:", ["60 ngày đêm", "30 ngày đêm", "12 ngày đêm", "90 ngày đêm"], 0], [2, "[Ch2] Câu 6: Sau Cách mạng tháng Tám năm 1945, ngân sách nhà nước trống rỗng, kho bạc của nhà nước Việt Nam còn khoảng:", ["Hơn 3,1 triệu đồng", "Hơn 1,2 triệu đồng", "Hơn 2,1 triệu đồng", "Hơn 2,2 triệu đồng"], 1], [2, "[Ch2] Câu 7: Những văn kiện nào dưới đây được coi như Cương lĩnh kháng chiến của Đảng ta:", ["Lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh", "Chỉ thị toàn dân kháng chiến của Trung ương Đảng", "Tác phẩm “Kháng chiến nhất định thắng lợi” của Tổng Bí thư Trường Chinh", "Cả A, B, C"], 3], [2, "[Ch2] Câu 8: Sau Cách mạng tháng Tám năm 1945, khó khăn lớn nhất đưa nước Việt Nam vào tình thế “ngàn cân treo sợi tóc” là gì?", ["Khó khăn về thù trong, giặc ngoài", "Hơn 90% dân số không biết chữ", "Ngân sách nhà nước trống rỗng, tài chính nước Việt Nam rối loạn", "Nạn đói, nạn dốt đe dọa nghiêm trọng đến nhân dân Việt Nam"], 0], [2, "[Ch2] Câu 9: Nhiệm vụ hàng đầu của nhân dân ta trong quá trình kháng chiến chống thực dân Pháp:", ["Chống đế quốc giành độc lập dân tộc", "Xóa bỏ những tàn tích phong kiến đem lại ruộng đất cho nông dân", "Xây dựng chế độ dân chủ mới", "Cả ba phương án trên"], 0], [2, "[Ch2] Câu 10: Sau Cách mạng tháng Tám năm 1945, tàn dư văn hóa lạc hậu của chế độ thực dân, phong kiến để lại hết sức nặng nề:", ["Hơn 60% dân số không biết chữ", "Hơn 90% dân số không biết chữ", "Hơn 70% dân số không biết chữ", "Hơn 80% dân số không biết chữ"], 1], [2, "[Ch2] Câu 11: Đầu năm 1948, TW Đảng đã đề ra cách thức thực hiện cách mạng ruộng đất theo đường lối riêng biệt của cách mạng Việt Nam, đó là:", ["Cải cách ruộng đất", "Cải cách từng bước để dần dần thu hẹp phạm vi bóc lột của địa chủ", "Sửa đổi chế độ ruộng đất trong phạm vi không có hại cho nông dân", "Cả A, B và C"], 1], [2, "[Ch2] Câu 12: Cuộc tổng tuyển cử đầu tiên bầu Quốc hội nước Việt Nam Dân chủ Cộng hòa diễn ra vào thời gian nào?", ["Ngày 6/1/1945", "Ngày 6/1/1946", "Ngày 6/1/1947", "Ngày 6/1/1948"], 1], [2, "[Ch2] Câu 13: Trong Hiệp định Sơ bộ ngày 6/3/1946, Chính phủ Pháp công nhận nước Việt Nam Dân chủ Cộng hòa là một quốc gia:", ["Tự do", "Độc lập", "Tự trị", "Độc lập và tự do"], 0], [2, "[Ch2] Câu 14: Theo Hội nghị Pốtđam, quân Trung Hoa Dân Quốc vào Việt Nam để:", ["Giải giáp quân đội Nhật", "Giúp Việt Nam đánh đuổi thực dân Pháp", "Giúp đỡ chính quyền cách mạng Việt Nam", "Giúp Việt Nam đuổi quân Anh"], 0], [2, "[Ch2] Câu 15: Ban Thường vụ Trung ương Đảng đã ra chỉ thị phát động phong trào thi đua ái quốc vào thời gian nào?", ["27/3/1946", "28/3/1946", "27/3/1948", "28/4/1949"], 2], [2, "[Ch2] Câu 16: Trong thời kỳ kháng chiến chống Pháp, khẩu hiệu “Tích cực cầm cự và chuẩn bị tổng phản công” được nêu ra khi nào?", ["1948", "1949", "1950", "1951"], 1], [2, "[Ch2] Câu 17: Trong kháng chiến chống Pháp, Đảng đã chủ trương mở rộng khối đại đoàn kết dân tộc với việc:", ["Thống nhất Việt Minh và Liên Việt", "Thành lập Mặt trận Liên Việt", "Mở rộng Mặt trận Việt Minh", "Thành lập Mặt trận Việt Minh"], 0], [2, "[Ch2] Câu 18: Đại hội thống nhất Mặt trận Việt Minh và Liên Việt được tổ chức vào thời gian nào?", ["3/1951", "2/1952", "3/1953", "1/1953"], 0], [2, "[Ch2] Câu 19: Trong Tạm ước 14/9/1946, Việt Nam tiếp tục nhân nhượng cho Pháp một số quyền lợi về:", ["Kinh tế và văn hóa", "Kinh tế, chính trị", "Chính trị, quân sự", "Kinh tế và quân sự"], 0], [2, "[Ch2] Câu 20: Tháng 3-1951, Đại hội thống nhất Việt Minh và Liên Việt thành:", ["Mặt trận Việt Nam Cách mạng Thanh niên", "Mặt trận Việt Minh", "Mặt trận Tổ Quốc", "Mặt trận Liên hiệp quốc dân Việt Nam (Liên Việt)"], 3], [2, "[Ch2] Câu 21: Việt Nam ký với Pháp Hiệp định Sơ bộ ngày 6/3/1946 nhằm mục đích gì?", ["Chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam", "Tạo điều kiện xây dựng đất nước sau cách mạng", "Phân hóa kẻ thù, tập trung đánh kẻ thù chủ yếu", "Hòa hoãn với Pháp để đấu tranh quân sự với Trung Hoa Dân Quốc"], 2], [2, "[Ch2] Câu 22: Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hòa được Quốc hội thông qua vào thời gian nào?", ["9/1946", "10/1946", "11/1946", "12/1946"], 2], [2, "[Ch2] Câu 23: Việt Nam đã bắt đầu đặt quan hệ ngoại giao với Trung Quốc, Liên Xô và một số nước khác vào thời điểm nào?", ["Năm 1945", "Năm 1948", "Năm 1950", "Năm 1953"], 2], [2, "[Ch2] Câu 24: Nội dung nào không phản ánh đúng thuận lợi của Việt Nam sau Cách mạng tháng Tám 1945?", ["Nhân dân giành quyền làm chủ, phấn khởi, gắn bó với chế độ", "Có sự ủng hộ, giúp đỡ tích cực của lực lượng Đồng minh", "Phong trào giải phóng dân tộc dâng cao; hệ thống xã hội chủ nghĩa hình thành", "Có Đảng, đứng đầu là Chủ tịch Hồ Chí Minh sáng suốt lãnh đạo"], 1], [2, "[Ch2] Câu 25: Nhằm xây dựng và củng cố chính quyền cách mạng, tháng 5/1946 lực lượng vũ trang của Việt Nam được đổi tên thành:", ["Việt Nam giải phóng quân", "Quân đội nhân dân Việt Nam", "Vệ quốc đoàn", "Quân đội quốc gia Việt Nam"], 3], [2, "[Ch2] Câu 26: Để phá thế bao vây cô lập, phát triển lực lượng và giành thế chủ động, tháng 6-1950, lần đầu tiên TW Đảng đã chủ trương mở chiến dịch tiến công quy mô lớn. Đó là:", ["Chiến dịch Việt Bắc", "Chiến dịch Tây Bắc", "Chiến dịch Biên Giới", "Chiến dịch Thượng Lào"], 2], [2, "[Ch2] Câu 27: Quân Trung Hoa Dân Quốc vào nước Việt Nam nhằm âm mưu gì?", ["Giúp Việt Nam đánh đuổi thực dân Pháp", "Lật đổ chính quyền cách mạng của Việt Nam", "Giúp đỡ chính quyền cách mạng nước Việt Nam", "Giúp Việt Nam đánh đuổi quân Anh"], 1], [2, "[Ch2] Câu 28: Trong thời gian từ tháng 8/1945 – tháng 3/1946, chủ trương của Đảng Cộng sản Đông Dương khi đấu tranh với quân Trung Hoa Dân Quốc và bọn phản cách mạng ở miền Bắc là gì?", ["Kiên quyết chống trả những hành động của quân Trung Hoa Dân Quốc", "Tạm thời hòa hoãn, tránh xung đột với quân Trung Hoa Dân Quốc", "Nhân nhượng toàn bộ các yêu sách của chúng", "Tạm hòa hoãn với Pháp ở Nam Bộ để đấu tranh quân sự với Trung Hoa Dân Quốc"], 1], [2, "[Ch2] Câu 29: Ngày 8/9/1945 Chủ tịch Hồ Chí Minh ký sắc lệnh thành lập Nha Bình dân học vụ, đây là cơ quan chuyên trách về việc gì?", ["Giải quyết giặc dốt", "Giải quyết giặc đói", "Chống giặc ngoại xâm", "Khó khăn về tài chính"], 0], [2, "[Ch2] Câu 30: Trong Hiệp định Sơ bộ ngày 6/3/1946, Chính phủ Pháp công nhận nước Việt Nam Dân chủ Cộng hòa là:", ["Một quốc gia tự do, nhưng vẫn thuộc khối Liên hiệp Pháp", "Một quốc gia độc lập tự do, nhưng vẫn thuộc khối Liên hiệp Pháp", "Một quốc gia tự trị, nằm trong Liên bang Đông Dương thuộc Pháp", "Một quốc gia độc lập, nằm trong Liên bang Đông Dương thuộc Pháp"], 0], [2, "[Ch2] Câu 31: Ý nghĩa của chiến thắng Biên Giới Thu - Đông đối với cách mạng Việt Nam:", ["Giáng một đòn nặng nề vào ý chí xâm lược của địch, đập tan tuyến phòng thủ và giải phóng hoàn toàn khu vực biên giới, nối liền Việt Nam với thế giới", "Đánh dấu sự trưởng thành vượt bậc về trình độ chiến đấu của quân đội Việt Nam", "Quân ta đã giành được thế chủ động chiến lược trên chiến trường chính Bắc Bộ, tạo bước chuyển biến lớn của kháng chiến vào giai đoạn mới", "Cả A, B, C"], 3], [2, "[Ch2] Câu 32: Để khắc phục tình trạng khó khăn về tài chính sau Cách mạng tháng Tám năm 1945, Chính phủ nước Việt Nam Dân chủ Cộng hòa kêu gọi:", ["Cải cách ruộng đất và thực hành tiết kiệm", "Nhân dân cả nước thực hiện “Ngày đồng tâm”", "Nhân dân thực hiện phong trào tăng gia sản xuất", "Tinh thần tự nguyện đóng góp của nhân dân"], 3], [2, "[Ch2] Câu 33: Việc giải quyết thành công nạn đói, nạn dốt và khó khăn về tài chính sau Cách mạng tháng Tám năm 1945 ở Việt Nam có ý nghĩa gì?", ["Đánh dấu hoàn thành nhiệm vụ đánh đổ chế độ phong kiến", "Tạo cơ sở để các nước xã hội chủ nghĩa công nhận Việt Nam", "Tạo cơ sở thực lực để ký Hiệp định Sơ bộ với Pháp", "Góp phần tạo ra sức mạnh để bảo vệ chế độ mới"], 3], [2, "[Ch2] Câu 34: Thời gian và địa điểm diễn ra Đại hội Đảng toàn quốc lần thứ hai là:", ["Tháng 3-1935, tại Ma Cao, Trung Quốc", "Tháng 2-1950, tại Tân Trào, Tuyên Quang", "Tháng 2-1951, tại Vinh Quang, Chiêm Hóa, Tuyên Quang", "Tháng 3-1951, tại Việt Bắc"], 2], [2, "[Ch2] Câu 35: Hãy điền đáp án đúng vào câu sau đây: “Bằng việc ký Hiệp định Sơ bộ 6/3/1946 và Tạm ước 14/9/1946, Việt Nam đã đập tan âm mưu của ...”.", ["Mỹ cấu kết với Trung Hoa Dân Quốc", "Pháp cấu kết với Trung Hoa Dân Quốc", "Trung Hoa Dân Quốc cấu kết với Anh", "Pháp cấu kết với Anh"], 1], [2, "[Ch2] Câu 36: Tại Đại hội đại biểu toàn quốc lần thứ hai, Đảng quyết định đổi tên thành:", ["Đảng Cộng sản Đông Dương", "Đảng Cộng sản Việt Nam", "Hội nghiên cứu Chủ nghĩa Mác", "Đảng Lao động Việt Nam"], 3], [2, "[Ch2] Câu 37: Sau Cách mạng tháng Tám năm 1945, Chính phủ đã phát động phong trào gì để giải quyết khó khăn về tài chính?", ["“Nhường cơm sẻ áo”, “Hũ gạo cứu đói”...", "“Tăng gia sản xuất! Tăng gia sản xuất ngay!”", "Xây dựng “Quỹ độc lập”, “Tuần lễ vàng”", "Tổ chức “Ngày đồng tâm”, “Hũ gạo cứu đói”"], 2], [2, "[Ch2] Câu 38: Đại hội Đảng toàn quốc lần thứ hai của Đảng Lao động Việt Nam đã thông qua một văn kiện mang tính chất cương lĩnh. Đó là:", ["Cương lĩnh cách mạng Việt Nam", "Chính cương của Đảng Lao động Việt Nam", "Luận cương về cách mạng Việt Nam", "Cương lĩnh của Đảng Lao động Việt Nam"], 1], [2, "[Ch2] Câu 39: Chọn phương án đúng nhất: Biện pháp của Đảng để đối phó với quân Trung Hoa Dân Quốc và bọn phản cách mạng ở miền Bắc là nhân nhượng cho chúng một số yêu sách về:", ["Kinh tế, chính trị", "Kinh tế, văn hóa", "Chính trị, quân sự", "Kinh tế, quân sự"], 0], [2, "[Ch2] Câu 40: Tác phẩm “Kháng chiến nhất định thắng lợi” được phát hành khi nào?", ["6/1946", "7/1946", "7/1947", "9/1947"], 3], [2, "[Ch2] Câu 41: Sau Cách mạng tháng Tám năm 1945, Đảng và nhân dân đã thực hiện biện pháp mang tính chất hàng đầu và lâu dài để giải quyết căn bản nạn đói là:", ["Quyên góp, điều hòa thóc gạo giữa các địa phương trong cả nước", "Nghiêm trị những người đầu cơ, tích trữ gạo", "Kêu gọi “Tăng gia sản xuất! Tăng gia sản xuất ngay! Tăng gia sản xuất nữa!”", "Phát động phong trào “Nhường cơm sẻ áo”, “Hũ gạo cứu đói”..."], 2], [2, "[Ch2] Câu 42: Tác giả tác phẩm “Kháng chiến nhất định thắng lợi” là của ai?", ["Hồ Chí Minh", "Lê Duẩn", "Trường Chinh", "Phạm Văn Đồng"], 2], [2, "[Ch2] Câu 43: Đâu là nơi được coi là căn cứ địa cách mạng của cả nước trong kháng chiến chống Pháp?", ["Tây Bắc", "Việt Bắc", "Hà Nội", "Điện Biên Phủ"], 1], [2, "[Ch2] Câu 44: Chiến thắng nào đã căn bản đánh bại âm mưu đánh nhanh, thắng nhanh của thực dân Pháp?", ["Việt Bắc", "Trung Du", "Biên Giới", "Hà Nam Ninh"], 0], [2, "[Ch2] Câu 45: Khi bắt đầu tiến hành xâm lược Việt Nam, thực dân Pháp đã thực hiện chiến lược:", ["Dùng người Việt đánh người Việt", "Lấy chiến tranh nuôi chiến tranh", "Đánh nhanh thắng nhanh", "Cả A và B"], 2], [2, "[Ch2] Câu 46: Ngày 15-10-1947, để đối phó với cuộc tấn công của thực dân Pháp lên căn cứ địa Việt Bắc, Ban Thường vụ Trung ương Đảng đã đề ra:", ["Chỉ thị kháng chiến, kiến quốc", "Chỉ thị “Phá tan cuộc tấn công mùa Đông của giặc Pháp”", "Chủ trương tiến công quân Pháp ở vùng sau lưng chúng", "Lời kêu gọi đánh tan cuộc tấn công lên Việt Bắc của thực dân Pháp"], 1], [2, "[Ch2] Câu 47: Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến chống thực dân Pháp vào đêm:", ["18/12/1946", "19/12/1946", "20/12/1946", "21/12/1946"], 1], [2, "[Ch2] Câu 48: Bài học kinh nghiệm từ việc ký kết Hiệp định Sơ bộ (6-3-1946) được Đảng Cộng sản Đông Dương vận dụng như thế nào trong chính sách đối ngoại hiện nay?", ["Sự ủng hộ của các tổ chức quốc tế", "Nhân nhượng mọi yêu sách của đối phương", "Giải quyết tranh chấp bằng quân sự", "Cứng rắn về nguyên tắc, mềm dẻo về sách lược"], 3], [2, "[Ch2] Câu 49: Ở Việt Nam, tín hiệu kháng chiến toàn quốc chống thực dân Pháp nổ ra đầu tiên ở đâu?", ["Hà Nội", "Hải Phòng", "Nam Bộ", "Lạng Sơn"], 0], [2, "[Ch2] Câu 50: Để thúc đẩy cuộc kháng chiến tiến lên, theo sáng kiến của Chủ tịch Hồ Chí Minh, ngày 27-3-1948, Ban Thường vụ TW Đảng ra chỉ thị:", ["Chống lại âm mưu thâm độc dùng người Việt đánh người Việt", "Phát động phong trào thi đua ái quốc", "Tiến hành chiến tranh du kích trên cả nước", "Tất cả các phương án trên"], 1], [3, "[Ch3] Câu 1: Chọn phương án trả lời đúng nhất: Các thành phần kinh tế dựa trên chế độ công hữu ở Việt Nam là?", ["Kinh tế tư nhân và kinh tế có vốn đầu tư nước ngoài", "Kinh tế nhà nước và kinh tế tư nhân", "Kinh tế nhà nước và kinh tế tập thể", "Kinh tế tập thể và kinh tế tư nhân"], 2], [3, "[Ch3] Câu 2: Chọn phương án trả lời đúng nhất: Kinh tế thị trường định hướng XHCN ở Việt Nam là nền kinh tế...?", ["Có nhiều hình thức sở hữu, nhiều thành phần kinh tế", "Có nhiều hình thức sở hữu, một thành phần kinh tế", "Có một hình thức sở hữu, nhiều thành phần kinh tế", "Có nhiều hình thức sở hữu, một thành phần kinh tế"], 0], [3, "[Ch3] Câu 3: Từ khi nào Đảng ta không dùng khái niệm “hệ thống chuyên chính vô sản”?", ["Từ Đại hội VI", "Từ Hội nghị Trung ương 6, khóa VI", "Từ Đại hội VII", "Từ Đại hội VIII"], 1], [3, "[Ch3] Câu 4: Việt Nam gia nhập Hội đồng Tương trợ kinh tế (khối SEV) vào năm nào?", ["Năm 1975", "Năm 1976", "Năm 1977", "Năm 1978"], 3], [3, "[Ch3] Câu 5: Việt Nam tiếp nhận ghế thành viên tại Liên Hợp quốc vào năm nào?", ["Năm 1975", "Năm 1976", "Năm 1977", "Năm 1978"], 2], [3, "[Ch3] Câu 6: “Đề cương văn hóa Việt Nam” do đồng chí Trường Chinh soạn thảo được Ban Thường vụ Trung ương Đảng thông qua vào năm nào?", ["Năm 1941", "Năm 1943", "Năm 1944", "Năm 1945"], 1], [3, "[Ch3] Câu 7: Khái niệm “hệ thống chính trị” lần đầu tiên được Đảng ta sử dụng khi nào?", ["Tại Đại hội VI", "Tại Hội nghị Trung ương 6, khóa VI", "Tại Đại hội VII", "Tại Đại hội VIII"], 1], [3, "[Ch3] Câu 8: Chọn phương án trả lời đúng nhất: Thành phần kinh tế tư nhân dựa trên chế độ sở hữu nào?", ["Công hữu", "Tư nhân", "Tập thể", "Hỗn hợp"], 1], [3, "[Ch3] Câu 9: Thành phần kinh tế giữ vai trò chủ đạo trong nền kinh tế thị trường định hướng XHCN ở Việt Nam là...?", ["Kinh tế nhà nước", "Kinh tế tư nhân", "Kinh tế tập thể", "Kinh tế có vốn đầu tư nước ngoài"], 0], [3, "[Ch3] Câu 10: Điểm nào dưới đây không phải là nguyên tắc của nền văn hóa mới đã được xác định trong “Đề cương văn hóa Việt Nam” do đồng chí Trường Chinh soạn thảo?", ["Dân tộc hóa", "Đại chúng hóa", "Khoa học hóa", "Văn hóa hóa"], 3], [3, "[Ch3] Câu 11: Trong những đặc điểm chủ yếu của cơ chế quản lý kinh tế thời kỳ trước đổi mới, đặc điểm nào sau đây đã triệt tiêu các yếu tố của thị trường?", ["Nhà nước quản lý nền kinh tế chủ yếu bằng hệ thống chỉ tiêu pháp lệnh chi tiết áp đặt từ trên xuống dưới", "Các doanh nghiệp không có quyền tự chủ sản xuất kinh doanh. Giá cả do Nhà nước quy định", "Nhà nước quản lý kinh tế thông qua chế độ “cấp phát”, “giao nộp” và cơ chế “xin - cho”", "Bộ máy quản lý cồng kềnh, phong cách cửa quyền, quan liêu"], 0], [3, "[Ch3] Câu 12: Trong các cơ sở hình thành hệ thống chuyên chính vô sản ở nước ta, “Kết quả cải tạo xã hội chủ nghĩa đối với các thành phần kinh tế phi xã hội chủ nghĩa” đã trực tiếp tạo ra cơ sở nào?", ["Cơ sở lý luận Mác - Lênin", "Đường lối chung của cách mạng Việt Nam", "Cơ sở kinh tế kế hoạch hóa tập trung quan liêu, bao cấp", "Cơ sở giai cấp xã hội: chỉ còn giai cấp công nhân, nông dân và tầng lớp trí thức"], 3], [3, "[Ch3] Câu 13: Chủ tịch Hồ Chí Minh viết tài liệu “Đời sống mới” vào năm nào?", ["Năm 1945", "Năm 1946", "Năm 1947", "Năm 1948"], 2], [3, "[Ch3] Câu 14: Trong những đặc điểm chủ yếu của cơ chế quản lý kinh tế thời kỳ trước đổi mới, đặc điểm nào sau đây làm cho các chủ thể kinh tế không có tính độc lập trong thị trường?", ["Nhà nước quản lý nền kinh tế chủ yếu bằng hệ thống chỉ tiêu pháp lệnh chi tiết áp đặt từ trên xuống dưới", "Các doanh nghiệp không có quyền tự chủ sản xuất kinh doanh. Giá cả do Nhà nước quy định", "Nhà nước quản lý kinh tế thông qua chế độ “cấp phát - giao nộp” và cơ chế “xin - cho”", "Bộ máy quản lý cồng kềnh, phong cách cửa quyền, quan liêu"], 1], [3, "[Ch3] Câu 15: Trong các cơ sở hình thành hệ thống chuyên chính vô sản ở nước ta, “Việc Nhà nước ta trở thành một chủ thể kinh tế bao trùm” là do cơ sở nào quy định?", ["Cơ sở lý luận Mác - Lênin", "Đường lối chung của cách mạng Việt Nam", "Cơ sở kinh tế kế hoạch hóa tập trung quan liêu, bao cấp", "Cơ sở giai cấp xã hội: chỉ còn giai cấp công nhân, nông dân và tầng lớp trí thức"], 2], [3, "[Ch3] Câu 16: Trong những đặc điểm chủ yếu của cơ chế quản lý kinh tế thời kỳ trước đổi mới, đặc điểm nào sau đây tạo ra tâm lý ỷ lại, thụ động, tiêu cực trong hoạt động kinh tế?", ["Nhà nước quản lý nền kinh tế chủ yếu bằng hệ thống chỉ tiêu pháp lệnh chi tiết áp đặt từ trên xuống dưới", "Các doanh nghiệp không có quyền tự chủ sản xuất kinh doanh. Giá cả do Nhà nước quy định", "Nhà nước quản lý kinh tế thông qua chế độ “cấp phát - giao nộp” và cơ chế “xin - cho”", "Bộ máy quản lý cồng kềnh, phong cách cửa quyền, quan liêu"], 2], [3, "[Ch3] Câu 17: Trong những đặc điểm chủ yếu của cơ chế quản lý kinh tế thời kỳ trước đổi mới, đặc điểm nào sau đây sinh ra nhiều yếu kém, khuyết điểm trong bộ máy quản lý?", ["Nhà nước quản lý nền kinh tế chủ yếu bằng hệ thống chỉ tiêu pháp lệnh chi tiết áp đặt từ trên xuống dưới", "Các doanh nghiệp không có quyền tự chủ sản xuất kinh doanh, giá cả do Nhà nước quy định", "Nhà nước quản lý kinh tế thông qua chế độ “cấp phát - giao nộp” và cơ chế “xin - cho”", "Bộ máy quản lý cồng kềnh, phong cách cửa quyền, quan liêu"], 3], [3, "[Ch3] Câu 18: Đường lối xây dựng và phát triển Văn hóa trong giai đoạn cách mạng xã hội chủ nghĩa được hình thành bắt đầu từ Đại hội nào của Đảng?", ["Đại hội III", "Đại hội IV", "Đại hội V", "Đại hội VI"], 0], [3, "[Ch3] Câu 19: Chủ trương hợp tác bình đẳng và cùng có lợi với tất cả các nước, không phân biệt chế độ chính trị - xã hội khác nhau trên cơ sở các nguyên tắc cùng tồn tại hòa bình là xuất phát trực tiếp từ cơ sở nào trong các cơ sở dưới đây?", ["Các nước, nhất là những nước đang phát triển đã đổi mới tư duy đối ngoại, thực hiện chính sách đa phương hóa, đa dạng hóa quan hệ quốc tế", "Toàn cầu hóa kinh tế là một xu thế khách quan, lôi cuốn ngày càng nhiều nước tham gia để tránh khỏi nguy cơ bị biệt lập, tụt hậu, kém phát triển", "Vấn đề giải tỏa tình trạng đối đầu, thù địch, phá thế bị bao vây, cấm vận, tạo môi trường quốc tế thuận lợi để tập trung xây dựng kinh tế là nhu cầu cấp bách đối với nước ta", "Nhu cầu chống tụt hậu về kinh tế, tranh thủ các nguồn lực bên ngoài đặt ra gay gắt với Việt Nam"], 2], [3, "[Ch3] Câu 20: Nghị quyết Hội nghị Trung ương mấy khóa XI đã nêu ra 5 quan điểm cơ bản chỉ đạo quá trình phát triển văn hóa, con người Việt Nam đáp ứng yêu cầu phát triển bền vững đất nước?", ["Nghị quyết Hội nghị Trung ương 6 khóa XI", "Nghị quyết Hội nghị Trung ương 7 khóa XI", "Nghị quyết Hội nghị Trung ương 8 khóa XI", "Nghị quyết Hội nghị Trung ương 9 khóa XI"], 3], [3, "[Ch3] Câu 21: Trong các cơ sở hình thành hệ thống chuyên chính vô sản ở nước ta, các biểu hiện quan liêu, độc đoán, mất dân chủ trong hệ thống chuyên chính vô sản ở nước ta là sự phản ánh cơ sở nào của hệ thống chuyên chính vô sản này?", ["Cơ sở lý luận Mác - Lênin", "Đường lối chung của cách mạng Việt Nam", "Cơ sở kinh tế kế hoạch hóa tập trung quan liêu, bao cấp", "Cơ sở giai cấp xã hội: chỉ còn giai cấp công nhân, nông dân và tầng lớp trí thức"], 2], [3, "[Ch3] Câu 22: Chủ trương thúc đẩy bình thường hóa quan hệ Việt - Trung, quan hệ Việt - Mỹ là xuất phát trực tiếp từ cơ sở nào trong các cơ sở dưới đây?", ["Các nước, nhất là những nước đang phát triển đã đổi mới tư duy đối ngoại, thực hiện chính sách đa phương hóa, đa dạng hóa quan hệ quốc tế", "Toàn cầu hóa kinh tế là một xu thế khách quan, lôi cuốn ngày càng nhiều nước tham gia để tránh khỏi nguy cơ bị biệt lập, tụt hậu, kém phát triển", "Vấn đề giải tỏa tình trạng đối đầu, thù địch, phá thế bị bao vây, cấm vận, tạo môi trường quốc tế thuận lợi để tập trung xây dựng kinh tế là nhu cầu cấp bách đối với nước ta", "Nhu cầu chống tụt hậu về kinh tế, tranh thủ các nguồn lực bên ngoài đặt ra gay gắt với Việt Nam"], 2], [3, "[Ch3] Câu 23: Cơ chế quản lý tập trung quan liêu, bao cấp thực hiện trong giai đoạn trước đổi mới đã gây ra những tác hại sau đây. Tác hại nào rất khó đẩy lùi và vẫn còn kéo dài đến nay?", ["Không tạo được động lực phát triển", "Không thúc đẩy sản xuất", "Làm giảm năng suất, chất lượng, hiệu quả", "Sinh ra nhiều hiện tượng tiêu cực trong xã hội"], 3], [3, "[Ch3] Câu 24: Quan điểm nào trong các quan điểm sau đây nói về chức năng, vị trí, vai trò đặc biệt quan trọng của văn hóa đối với sự phát triển xã hội?", ["Văn hóa là nền tảng tinh thần của xã hội, là mục tiêu, động lực phát triển bền vững đất nước. Văn hóa phải được đặt ngang hàng với kinh tế, chính trị, xã hội", "Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc, thống nhất trong đa dạng của cộng đồng các dân tộc Việt Nam, với các đặc trưng dân tộc, nhân văn, dân chủ và khoa học", "Phát triển văn hóa vì sự hoàn thiện nhân cách con người và xây dựng con người để phát triển văn hóa. Trong xây dựng văn hóa, trọng tâm là chăm lo xây dựng con người có nhân cách, lối sống tốt đẹp, với các đặc tính cơ bản: yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo", "Xây dựng và phát triển văn hóa là sự nghiệp của toàn dân do Đảng lãnh đạo, Nhà nước quản lý, nhân dân là chủ thể sáng tạo, đội ngũ trí thức giữ vai trò quan trọng"], 0], [3, "[Ch3] Câu 25: Chính sách đối ngoại rộng mở đa phương hóa, đa dạng hóa các quan hệ kinh tế của Đảng ta là trực tiếp xuất phát từ cơ sở nào trong các cơ sở dưới đây?", ["Các nước, nhất là những nước đang phát triển đã đổi mới tư duy đối ngoại, thực hiện chính sách đa phương hóa, đa dạng hóa quan hệ quốc tế", "Toàn cầu hóa kinh tế là một xu thế khách quan, lôi cuốn ngày càng nhiều nước tham gia để tránh khỏi nguy cơ bị biệt lập, tụt hậu, kém phát triển", "Vấn đề giải tỏa tình trạng đối đầu, thù địch, phá thế bị bao vây, cấm vận, tạo môi trường quốc tế thuận lợi để tập trung xây dựng kinh tế là nhu cầu cấp bách đối với nước ta", "Nhu cầu chống tụt hậu về kinh tế, tranh thủ các nguồn lực bên ngoài đặt ra gay gắt với Việt Nam"], 0], [3, "[Ch3] Câu 26: Quan điểm nào trong các quan điểm sau đây nói về xây dựng con người Việt Nam?", ["Văn hóa là nền tảng tinh thần của xã hội, vừa là mục tiêu, vừa là động lực thúc đẩy sự phát triển kinh tế - xã hội và hội nhập quốc tế", "Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc, thống nhất trong đa dạng của cộng đồng các dân tộc Việt Nam, với các đặc trưng dân tộc, nhân văn, dân chủ và khoa học", "Phát triển văn hóa vì sự hoàn thiện nhân cách con người và xây dựng con người để phát triển văn hóa. Trong xây dựng văn hóa, trọng tâm là chăm lo xây dựng con người có nhân cách, lối sống tốt đẹp, với các đặc tính cơ bản: yêu nước, nhân ái, nghĩa tình, trung thực, đoàn kết, cần cù, sáng tạo", "Xây dựng và phát triển văn hóa là sự nghiệp của toàn dân do Đảng lãnh đạo, Nhà nước quản lý, nhân dân là chủ thể sáng tạo, đội ngũ trí thức giữ vai trò quan trọng"], 2], [3, "[Ch3] Câu 27: Chủ trương chủ động và tích cực hội nhập kinh tế quốc tế là trực tiếp xuất phát từ cơ sở nào trong các cơ sở dưới đây?", ["Các nước, nhất là những nước đang phát triển đã đổi mới tư duy đối ngoại, thực hiện chính sách đa phương hóa, đa dạng hóa quan hệ quốc tế", "Toàn cầu hóa kinh tế là một xu thế khách quan, lôi cuốn ngày càng nhiều nước tham gia để tránh khỏi nguy cơ bị biệt lập, tụt hậu, kém phát triển", "Vấn đề giải tỏa tình trạng đối đầu, thù địch, phá thế bị bao vây, cấm vận, tạo môi trường quốc tế thuận lợi để tập trung xây dựng kinh tế là nhu cầu cấp bách đối với nước ta", "Nhu cầu chống tụt hậu về kinh tế, tranh thủ các nguồn lực bên ngoài đặt ra gay gắt với Việt Nam"], 1], [3, "[Ch3] Câu 28: Cơ chế quản lý tập trung quan liêu, bao cấp thực hiện trong giai đoạn trước đổi mới đã gây ra những tác hại sau đây. Tác hại nào rất khó đẩy lùi và vẫn còn kéo dài đến nay? (Câu lặp trong ngân hàng gốc)", ["Không tạo được động lực phát triển", "Không thúc đẩy sản xuất", "Làm giảm năng suất, chất lượng, hiệu quả", "Sinh ra nhiều hiện tượng tiêu cực trong xã hội"], 3], [3, "[Ch3] Câu 29: Đại hội VI của Đảng đã đưa ra nhận thức mới về mối quan hệ giữa chính sách xã hội với phát triển kinh tế. Điểm nào dưới đây xác định mục đích của các hoạt động kinh tế?", ["Trình độ phát triển kinh tế là điều kiện vật chất để thực hiện chính sách xã hội nhưng những mục tiêu xã hội lại là mục đích của các hoạt động kinh tế", "Ngay trong khuôn khổ của hoạt động kinh tế, chính sách xã hội có ảnh hưởng trực tiếp đến năng suất lao động, chất lượng sản phẩm, khả năng thu hút và giữ chân người lao động", "Mục tiêu của chính sách xã hội thống nhất với mục tiêu phát triển kinh tế ở chỗ đều nhằm phát huy sức mạnh của nhân tố con người", "Phát triển kinh tế là cơ sở và tiền đề để thực hiện các chính sách xã hội, đồng thời thực hiện tốt các chính sách xã hội là động lực thúc đẩy phát triển kinh tế"], 0], [3, "[Ch3] Câu 30: Đại hội VI của Đảng đã đưa ra nhận thức mới về mối quan hệ giữa chính sách xã hội với phát triển kinh tế. Điểm nào dưới đây xác định chính sách xã hội cần có mặt ngay trong khuôn khổ các hoạt động kinh tế?", ["Trình độ phát triển kinh tế là điều kiện vật chất để thực hiện chính sách xã hội nhưng những mục tiêu xã hội lại là mục đích của các hoạt động kinh tế", "Ngay trong khuôn khổ của hoạt động kinh tế, chính sách xã hội có ảnh hưởng trực tiếp đến năng suất lao động, chất lượng sản phẩm, khả năng thu hút và giữ chân người lao động", "Mục tiêu của chính sách xã hội thống nhất với mục tiêu phát triển kinh tế ở chỗ đều nhằm phát huy sức mạnh của nhân tố con người", "Phát triển kinh tế là cơ sở và tiền đề để thực hiện các chính sách xã hội, đồng thời thực hiện tốt các chính sách xã hội là động lực thúc đẩy phát triển kinh tế"], 1], [3, "[Ch3] Câu 31: Trong các quan điểm xây dựng hệ thống chính trị trong thời kỳ đổi mới, quan điểm nào dưới đây bị viết sai?", ["Kết hợp chặt chẽ ngay từ đầu đổi mới kinh tế với đổi mới chính trị, lấy đổi mới chính trị làm trọng tâm, đồng thời từng bước đổi mới kinh tế", "Đổi mới tổ chức và phương thức hoạt động của hệ thống chính trị, làm cho hệ thống chính trị hoạt động năng động hơn, có hiệu quả hơn, phù hợp với đường lối đổi mới toàn diện, đồng bộ đất nước", "Đổi mới hệ thống chính trị một cách toàn diện, đồng bộ, có kế thừa, có bước đi, hình thức và cách làm phù hợp", "Đổi mới mối quan hệ giữa các bộ phận cấu thành của hệ thống chính trị với nhau và với xã hội, tạo ra sự vận động cùng chiều của cả hệ thống để thúc đẩy xã hội phát triển"], 0], [3, "[Ch3] Câu 32: Cơ chế quản lý tập trung quan liêu, bao cấp thực hiện trong giai đoạn trước đổi mới đã gây ra những tác hại sau đây. Tác hại nào lớn nhất?", ["Không tạo được động lực phát triển", "Không thúc đẩy sản xuất", "Làm giảm năng suất, chất lượng, hiệu quả", "Sinh ra nhiều hiện tượng tiêu cực trong xã hội"], 0], [3, "[Ch3] Câu 33: Cơ chế quản lý tập trung quan liêu, bao cấp thực hiện trong giai đoạn trước đổi mới đã gây ra những tác hại sau đây. Tác hại nào đã bị viết nhầm?", ["Không tạo được động lực phát triển", "Không thúc đẩy sản xuất", "Làm giảm năng suất, chất lượng, hiệu quả", "Gây ra nhiều hiện tượng tiêu cực trong xã hội"], 1], [3, "[Ch3] Câu 34: Trong các cơ sở hình thành hệ thống chuyên chính vô sản ở nước ta, “Việc Đại hội IV của Đảng nhận định rằng, muốn đưa sự nghiệp cách mạng đến toàn thắng thì điều kiện quyết định trước tiên là phải thiết lập chuyên chính vô sản” đã tạo ra cơ sở nào cho hệ thống chuyên chính vô sản ở nước ta?", ["Cơ sở lý luận Mác - Lênin", "Đường lối chung của cách mạng Việt Nam", "Cơ sở kinh tế", "Cơ sở xã hội"], 1], [3, "[Ch3] Câu 35: Hội nghị nào của BCH Trung ương Đảng đề ra chủ trương hoàn thành thống nhất nước nhà về mặt nhà nước, đưa cả nước tiến lên chủ nghĩa xã hội?", ["Hội nghị TW 24 Khóa III (9-1975)", "Hội nghị TW 24 Khóa III (11-1975)", "Hội nghị TW 24 Khóa III (4-1976)", "Hội nghị TW 24 Khóa III (5-1976)"], 0], [3, "[Ch3] Câu 36: Nội dung trọng tâm của đường lối đổi mới ở Việt Nam (từ tháng 12/1986) phù hợp với xu thế phát triển của thế giới là:", ["Mở rộng hợp tác, đối thoại, thỏa hiệp", "Thiết lập quan hệ đồng minh với các nước lớn", "Lấy phát triển kinh tế làm trọng điểm", "Tham gia mọi tổ chức khu vực và quốc tế"], 2], [3, "[Ch3] Câu 37: Bộ Chính trị đã ra chỉ thị về việc lãnh đạo tổng tuyển cử trong cả nước vào ngày nào?", ["30/12/1975", "2/1/1976", "3/1/1976", "30/1/1976"], 2], [3, "[Ch3] Câu 38: Hội nghị hiệp thương chính trị giữa đoàn đại biểu miền Bắc và đoàn đại biểu miền Nam đã họp ở đâu?", ["Hà Nội", "Sài Gòn", "Huế", "Đà Nẵng"], 1], [3, "[Ch3] Câu 39: Trong đường lối đổi mới (1986), Đảng ta chủ trương lấy đổi mới kinh tế là trọng tâm vì:", ["Hàng hóa trên thị trường khan hiếm", "Nhu cầu giải quyết việc làm cho nhân dân", "Đất nước đang khủng hoảng kinh tế trầm trọng", "Đất nước đang thiếu lương thực trầm trọng"], 2], [3, "[Ch3] Câu 40: Kỳ họp thứ nhất của Quốc hội nước Việt Nam thống nhất (Quốc hội khóa VI) được tổ chức trong thời gian nào?", ["Từ 24/6 - 3/7/1976", "Từ 24/7 - 3/8/1976", "Từ 24/9 - 3/10/1976", "Từ 20/9 - 1/10/1976"], 0], [3, "[Ch3] Câu 41: Nhân tố hàng đầu đảm bảo thắng lợi của cách mạng Việt Nam từ năm 1930 đến nay là:", ["Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Kết hợp sức mạnh dân tộc và sức mạnh thời đại", "Nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội", "Không ngừng củng cố tăng cường khối đại đoàn kết dân tộc"], 0], [3, "[Ch3] Câu 42: Kế hoạch 5 năm lần thứ II (1976 - 1980) do Đại hội IV thông qua đã đề ra bao nhiêu mục tiêu được xem là cơ bản, vừa là cấp bách?", ["2 mục tiêu", "3 mục tiêu", "4 mục tiêu", "5 mục tiêu"], 0], [3, "[Ch3] Câu 43: Nguyên nhân khách quan nào sau đây thúc đẩy Đảng và Nhà nước Việt Nam phải tiến hành đổi mới?", ["Tình trạng khủng hoảng kinh tế - xã hội ở Việt Nam", "Tác động của cách mạng khoa học - kỹ thuật", "Đời sống nhân dân Việt Nam khó khăn", "Tác động của cuộc khủng hoảng dầu mỏ"], 1], [3, "[Ch3] Câu 44: Đại hội IV của Đảng đã rút ra bao nhiêu bài học kinh nghiệm?", ["3", "4", "5", "6"], 1], [3, "[Ch3] Câu 45: Một trong những mục tiêu của đường lối đổi mới ở Việt Nam được đề ra từ tháng 12/1986 là:", ["Bước đầu khắc phục hậu quả chiến tranh", "Hoàn thiện cơ chế quản lý đất nước", "Đưa đất nước ra khỏi tình trạng khủng hoảng", "Hoàn thành công cuộc cải cách ruộng đất"], 2], [3, "[Ch3] Câu 46: Ngày 14/7/1986, tại Hội nghị Ban Chấp hành TW đặc biệt ai được bầu làm Tổng Bí thư?", ["Đỗ Mười", "Nguyễn Văn Linh", "Lê Khả Phiêu", "Trường Chinh"], 3], [3, "[Ch3] Câu 47: Nguyên nhân khách quan nào sau đây thúc đẩy Đảng và Nhà nước Việt Nam phải tiến hành đổi mới? (Câu 47)", ["Tình trạng khủng hoảng kinh tế - xã hội ở Việt Nam", "Sự khủng hoảng, trì trệ của Liên Xô và các nước Đông Âu", "Đời sống nhân dân Việt Nam khó khăn", "Tác động của cuộc khủng hoảng dầu mỏ"], 1], [3, "[Ch3] Câu 48: Chủ trương đổi mới công tác kế hoạch hóa và cải tiến một cách cơ bản chính sách kinh tế để làm cho sản xuất “bung ra” được nêu lên ở Hội nghị nào của Trung ương Đảng, khóa IV?", ["Hội nghị lần thứ năm (12-1978)", "Hội nghị lần thứ sáu (8-1979)", "Hội nghị lần thứ bảy (3-1980)", "Hội nghị lần thứ bảy (9-1980)"], 1], [3, "[Ch3] Câu 49: Quan điểm đổi mới đất nước của Đảng Cộng sản Việt Nam (từ tháng 12/1986) không có nội dung nào dưới đây?", ["Lấy đổi mới chính trị làm trọng tâm", "Đi lên chủ nghĩa xã hội bằng những biện pháp phù hợp", "Không thay đổi mục tiêu của chủ nghĩa xã hội", "Đổi mới toàn diện và đồng bộ"], 0], [3, "[Ch3] Câu 50: Chỉ thị 100 CT/TW của Ban Bí thư Trung ương Đảng về khoán sản phẩm đến nhóm và người lao động trong hợp tác xã được ban hành năm nào?", ["1980", "1981", "1988", "1989"], 1]];
+
+    const questionBank = rawBankData.map((item, idx) => ({
+      id: "lsd700_v3_150_" + idx,
+      group: String(item[0]),
+      question: item[1],
+      options: item[2],
+      answer: item[3]
+    }));
+
+    const STORAGE_KEY = "LSD_150_V3_EXAM_HISTORY";
+    const WRONG_POOL_KEY = "LSD_150_V3_WRONG_POOL";
+
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let currentExamName = "Tất cả 3 Chương (150 câu)";
+
+    let examHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let wrongQuestionIds = new Set(JSON.parse(localStorage.getItem(WRONG_POOL_KEY) || "[]"));
+
+    const qTitle = document.getElementById("q-title");
+    const optsContainer = document.getElementById("opts-container");
+    const explainBox = document.getElementById("explain-box");
+    const statProgress = document.getElementById("stat-progress");
+    const statScore = document.getElementById("stat-score");
+    const statExamName = document.getElementById("stat-exam-name");
+
+    const lessonSelect = document.getElementById("lesson-select");
+    const randomCountInput = document.getElementById("random-count");
+    const btnStartRandom = document.getElementById("btn-start-random");
+    const btnStartLesson = document.getElementById("btn-start-lesson");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnFinishExam = document.getElementById("btn-finish-exam");
+    const btnClearHistory = document.getElementById("btn-clear-history");
+    const historyTbody = document.getElementById("history-tbody");
+
+    const shuffleQuestionsToggle = document.getElementById("shuffle-questions-toggle");
+    const shuffleOptionsToggle = document.getElementById("shuffle-options-toggle");
+    const btnReviewWrong = document.getElementById("btn-review-wrong");
+    const wrongCountBadge = document.getElementById("wrong-count-badge");
+
+    function updateWrongBadge() {
+      wrongCountBadge.textContent = wrongQuestionIds.size;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestions(rawQuestions) {
+      const shouldShuffleQ = shuffleQuestionsToggle.checked;
+      const shouldShuffleOpt = shuffleOptionsToggle.checked;
+
+      let list = rawQuestions.map(item => {
+        if (!shouldShuffleOpt) {
+          return { ...item };
+        }
+        const mappedOptions = item.options.map((text, idx) => ({
+          text: text,
+          isCorrect: (idx === item.answer)
+        }));
+        const shuffledOptions = shuffleArray(mappedOptions);
+        const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+        return {
+          id: item.id,
+          group: item.group,
+          question: item.question,
+          options: shuffledOptions.map(o => o.text),
+          answer: newAnswerIndex
+        };
+      });
+
+      if (shouldShuffleQ) {
+        list = shuffleArray(list);
+      }
+      return list;
+    }
+
+    function initQuiz(questions, examName) {
+      if (Object.keys(userAnswers).length > 0) {
+        saveCurrentExamHistory(false);
+      }
+      currentQuiz = prepareQuestions(questions);
+      currentIndex = 0;
+      userAnswers = {};
+      currentExamName = examName;
+      statExamName.textContent = `Đang làm: ${examName}`;
+      renderQuestion();
+      updateStats();
+    }
+
+    function filterByGroup(groupVal) {
+      if (groupVal === "all") return [...questionBank];
+      return questionBank.filter(q => q.group === groupVal);
+    }
+
+    btnStartLesson.addEventListener("click", () => {
+      const selected = lessonSelect.value;
+      const lessonText = lessonSelect.options[lessonSelect.selectedIndex].text;
+      const list = filterByGroup(selected);
+      initQuiz(list, lessonText);
+    });
+
+    btnStartRandom.addEventListener("click", () => {
+      const selected = lessonSelect.value;
+      const lessonText = lessonSelect.options[lessonSelect.selectedIndex].text;
+      let pool = filterByGroup(selected);
+      let count = parseInt(randomCountInput.value);
+      if (isNaN(count) || count <= 0) count = 40;
+      if (count > pool.length) count = pool.length;
+      const sliced = shuffleArray(pool).slice(0, count);
+      initQuiz(sliced, `Random ${count} câu (${lessonText})`);
+    });
+
+    btnReviewWrong.addEventListener("click", () => {
+      if (wrongQuestionIds.size === 0) {
+        alert("Hiện tại chưa có câu sai nào trong kho ôn tập!");
+        return;
+      }
+      const wrongList = questionBank.filter(q => wrongQuestionIds.has(q.id));
+      initQuiz(wrongList, `Ôn Lại Câu Sai (${wrongList.length} câu)`);
+    });
+
+    function updateStats() {
+      const total = currentQuiz.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const totalAnswered = answeredKeys.length;
+      let correct = 0;
+      answeredKeys.forEach(k => {
+        if (userAnswers[k].isCorrect) correct++;
+      });
+      const wrong = totalAnswered - correct;
+      const pct = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+
+      statProgress.textContent = `Câu: ${total === 0 ? 0 : currentIndex + 1}/${total} (Đã làm: ${totalAnswered})`;
+      statScore.textContent = `Đúng: ${correct} | Sai: ${wrong} (${pct}%)`;
+    }
+
+    function renderQuestion() {
+      if (currentQuiz.length === 0) {
+        qTitle.textContent = "Không tìm thấy câu hỏi.";
+        optsContainer.innerHTML = "";
+        explainBox.style.display = "none";
+        return;
+      }
+      const q = currentQuiz[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+      const answered = userAnswers[currentIndex];
+
+      qTitle.textContent = `[${currentIndex + 1}/${currentQuiz.length}] ${q.question}`;
+      optsContainer.innerHTML = "";
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-tag">${letters[optIdx]}</span> <span>${optText}</span>`;
+
+        if (answered !== undefined) {
+          btn.disabled = true;
+          if (optIdx === q.answer) {
+            btn.classList.add("show-truth");
+          }
+          if (optIdx === answered.selected) {
+            btn.classList.add(answered.isCorrect ? "selected-correct" : "selected-wrong");
+          }
+        } else {
+          btn.addEventListener("click", () => handleSelectOption(optIdx));
+        }
+
+        optsContainer.appendChild(btn);
+      });
+
+      if (answered !== undefined) {
+        explainBox.style.display = "block";
+        explainBox.innerHTML = `<strong>Đáp án đúng:</strong> ${letters[q.answer]}. ${q.options[q.answer]}`;
+      } else {
+        explainBox.style.display = "none";
+        explainBox.innerHTML = "";
+      }
+
+      updateStats();
+    }
+
+    function handleSelectOption(optIdx) {
+      if (userAnswers[currentIndex] !== undefined) return;
+      const q = currentQuiz[currentIndex];
+      const isCorrect = (optIdx === q.answer);
+      userAnswers[currentIndex] = { selected: optIdx, isCorrect: isCorrect };
+
+      if (!isCorrect) {
+        wrongQuestionIds.add(q.id);
+      } else {
+        wrongQuestionIds.delete(q.id);
+      }
+      localStorage.setItem(WRONG_POOL_KEY, JSON.stringify([...wrongQuestionIds]));
+      updateWrongBadge();
+
+      renderQuestion();
+    }
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < currentQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    function saveCurrentExamHistory(showAlert = true) {
+      const answeredKeys = Object.keys(userAnswers);
+      if (answeredKeys.length === 0) {
+        if (showAlert) alert("Bạn chưa làm câu nào để nộp!");
+        return;
+      }
+
+      let correct = 0;
+      answeredKeys.forEach(k => {
+        if (userAnswers[k].isCorrect) correct++;
+      });
+      const totalAnswered = answeredKeys.length;
+      const totalQuestions = currentQuiz.length;
+      const wrong = totalAnswered - correct;
+      const pct = Math.round((correct / totalQuestions) * 100);
+
+      const now = new Date();
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} - ${now.getDate()}/${now.getMonth() + 1}`;
+
+      const tags = [];
+      if (shuffleQuestionsToggle.checked) tags.push("Đảo câu");
+      if (shuffleOptionsToggle.checked) tags.push("Đảo đáp án");
+      const tagStr = tags.length > 0 ? ` [${tags.join(", ")}]` : "";
+
+      const attempt = {
+        time: timeStr,
+        name: currentExamName + tagStr,
+        totalQuestions: totalQuestions,
+        answered: totalAnswered,
+        correct: correct,
+        wrong: wrong,
+        percentage: pct
+      };
+
+      examHistory.unshift(attempt);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(examHistory));
+      renderHistoryTable();
+
+      if (showAlert) {
+        alert(`Đã nộp bài thành công!\nĐiểm: ${correct}/${totalQuestions} (${pct}%)\nCác câu sai đã được lưu lại để ôn luyện!`);
+      }
+    }
+
+    btnFinishExam.addEventListener("click", () => {
+      saveCurrentExamHistory(true);
+    });
+
+    function renderHistoryTable() {
+      if (examHistory.length === 0) {
+        historyTbody.innerHTML = `<tr><td colspan="6" class="empty-history">Chưa có lịch sử làm đề nào được lưu.</td></tr>`;
+        return;
+      }
+
+      historyTbody.innerHTML = "";
+      examHistory.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        const scoreClass = item.percentage >= 70 ? "score-high" : (item.percentage < 50 ? "score-low" : "");
+        tr.innerHTML = `
+          <td>#${examHistory.length - idx}</td>
+          <td style="color: var(--text-muted); font-size: 11px;">${item.time}</td>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.answered}/${item.totalQuestions}</td>
+          <td><span style="color:var(--neon-green)">${item.correct}</span> / <span style="color:var(--neon-red)">${item.wrong}</span></td>
+          <td class="${scoreClass}">${item.percentage}%</td>
+        `;
+        historyTbody.appendChild(tr);
+      });
+    }
+
+    btnClearHistory.addEventListener("click", () => {
+      if (confirm("Bạn có chắc chắn muốn xóa toàn bộ lịch sử các lần làm đề?")) {
+        examHistory = [];
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistoryTable();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        btnPrev.click();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        btnNext.click();
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        e.preventDefault();
+        const optIdx = parseInt(e.key) - 1;
+        handleSelectOption(optIdx);
+      }
+    });
+
+    updateWrongBadge();
+    renderHistoryTable();
+    initQuiz([...questionBank], "Tất cả 3 Chương (150 câu)");
+  </script>
+</body>
+</html>
