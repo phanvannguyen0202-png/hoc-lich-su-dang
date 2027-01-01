@@ -244,6 +244,17 @@
     .score-high { color: #4ade80; font-weight: 700; }
     .score-low { color: #fb7185; font-weight: 700; }
     .empty-history { text-align: center; color: var(--muted); padding: 16px; font-style: italic; }
+    .saved-decks { display: flex; flex-direction: column; gap: 9px; }
+    .saved-deck-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; padding: 12px 13px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .saved-deck-row .deck-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .saved-deck-row .deck-info { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .saved-deck-controls { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .saved-help { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 13px; }
+    .group-note { margin-top: 10px; padding: 9px 11px; font-size: 12.5px; color: var(--text); background: rgba(53,191,255,.065); border-radius: 8px; border: 1px dashed var(--border); }
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
@@ -288,6 +299,8 @@
           <button class="chip-btn" data-preset="f2">Chỉ Phần 2 (200)</button>
           <button class="chip-btn" data-preset="theory">Chỉ Lý thuyết (<span id="theory-chip-count">295</span>)</button>
           <button class="chip-btn" data-preset="formula">Chỉ Tính toán / Công thức (<span id="formula-chip-count">105</span>)</button>
+          <button class="chip-btn" data-preset="confusing">Đề Dễ nhầm (<span id="confusing-chip-count">0</span>)</button>
+          <button class="chip-btn" data-preset="equal">Cùng đáp án đúng (<span id="equal-chip-count">0</span>)</button>
           <button class="chip-btn" data-preset="none">Bỏ chọn hết</button>
         </div>
 
@@ -314,6 +327,14 @@
               <span style="color: var(--muted); font-weight: 600;">Tự động khử trùng câu khi ghép</span>
             </div>
             <div class="check-grid" id="grid-topics"></div>
+          </div>
+
+          <div class="deck-group full-span">
+            <div class="deck-group-title">
+              <span>Đề dễ nhầm · câu trả lời giống / gần giống</span>
+              <span style="color: var(--muted); font-weight: 600;">Các nhóm đã đối chiếu thủ công</span>
+            </div>
+            <div class="check-grid" id="grid-confusions"></div>
           </div>
         </div>
 
@@ -370,6 +391,15 @@
         </div>
         <button id="btn-next" class="btn primary">Câu tiếp →</button>
       </div>
+    </div>
+
+    <div class="card" id="saved-wrong-card">
+      <div class="history-header">
+        <h3>Đề ôn câu sai đã lưu (<span id="saved-wrong-count">0</span>)</h3>
+        <button class="btn primary" id="btn-save-current-wrong">Lưu câu sai của đề hiện tại</button>
+      </div>
+      <p class="saved-help">Khi bấm <strong>Nộp đề</strong>, các câu trả lời sai được tự động lưu thành một đề riêng. Khác với “Ôn Câu Sai” ở trên, đề đã lưu <strong>không tự mất câu</strong> khi bạn trả lời đúng. Dữ liệu được lưu trong trình duyệt này.</p>
+      <div id="saved-wrong-list" class="saved-decks"><div class="empty-history">Chưa có đề câu sai nào được lưu.</div></div>
     </div>
 
     <div class="card">
@@ -814,6 +844,35 @@
       formula: item[7]
     }));
 
+    // Nhóm câu dễ nhầm do đối chiếu nội dung câu hỏi và đáp án, KHÔNG phỏng đoán từ vị trí A/B/C/D.
+    const CONFUSION_GROUPS = [
+      { key: "tcp_udp", name: "TCP / UDP / IP", tip: "TCP hướng kết nối, truyền tin cậy; UDP không tự đảm bảo truyền lại; IP best-effort.", ids: [21,28,34,57,71,111,123,124,155,168,174,213,253,265,277,356] },
+      { key: "window_ack", name: "GBN / SR / ACK", tip: "GBN truyền lại từ gói lỗi trở đi; SR chỉ truyền lại gói thiếu; TCP ACK thường là byte tiếp theo mong đợi.", ids: [22,40,51,75,94,129,154,193,195,204,241,281,340,365] },
+      { key: "routing", name: "Routing / Forwarding", tip: "Routing tìm đường; forwarding chuyển gói ra cổng thích hợp; longest prefix match ưu tiên tiền tố dài nhất.", ids: [18,23,24,25,42,50,91,106,120,198,229,250,318,389] },
+      { key: "mac_arp", name: "MAC / ARP / Switch", tip: "ARP ánh xạ IPv4 sang MAC; switch học MAC nguồn và chuyển frame theo MAC đích; gateway được dùng khi ra subnet khác.", ids: [26,47,55,56,70,80,98,104,108,118,153,181,187,217,232,246,291,292,313,329] },
+      { key: "csma", name: "CSMA / ALOHA / Duplex", tip: "CSMA/CD gắn với Ethernet chia sẻ half-duplex; CSMA/CA gắn với Wi-Fi; Slotted ALOHA cần đồng bộ slot.", ids: [9,10,43,84,116,141,157,185,203,266,297,359,373,377] },
+      { key: "error", name: "CRC / Parity / Checksum", tip: "Parity và checksum hỗ trợ phát hiện lỗi; CRC dùng phép chia modulo 2 với XOR; phát hiện lỗi không đồng nghĩa tự sửa lỗi.", ids: [2,3,36,66,117,152,180,184,196,201,299,319,399] },
+      { key: "protocols", name: "SMTP / POP3 / IMAP / DNS", tip: "SMTP gửi thư; POP3/IMAP nhận-truy cập thư; DNS phân giải tên; DHCP cấp cấu hình mạng.", ids: [16,17,32,64,87,105,133,144,150,162,165,170,221,226,252,278,287,304,345,346,375,391] },
+      { key: "subnet", name: "Subnet / Mask / Broadcast", tip: "Network = IP AND mask; broadcast là địa chỉ cuối khối; host thông thường = 2^(32-prefix)-2.", ids: [8,31,53,63,76,81,102,113,122,125,219,234,236,258,260,282,301,330,335,336,379,390] },
+      { key: "latency", name: "Delay / Throughput", tip: "Transmission = kích thước bit / tốc độ; propagation = khoảng cách / vận tốc; throughput bị giới hạn bởi nút thắt.", ids: [19,44,72,97,115,128,142,173,178,211,222,249,256,295,310,326,334,338,369,380,383,398] },
+      { key: "layers", name: "Tầng / PDU / Đóng gói", tip: "Application: message; Transport: segment/datagram; Network: IP datagram; Link: frame; Physical: bit.", ids: [6,24,42,46,50,62,65,88,99,114,130,131,164,166,179,190,261,307,315,322,400] }
+    ];
+
+    // Các cặp/nhóm cùng đáp án đúng THỰC SỰ có liên hệ kiến thức; bỏ qua trùng ngẫu nhiên như "Không".
+    const SAME_ANSWER_GROUPS = [
+      [1,182], [14,199], [33,163], [47,305], [49,238], [56,118],
+      [60,107], [62,261,307], [65,166,322], [85,205], [101,264],
+      [103,109], [113,282], [122,301], [132,317], [253,265],
+      [8,236,379]
+    ];
+    const SAME_ANSWER_IDS = new Set(SAME_ANSWER_GROUPS.flat());
+    const CONFUSING_IDS = new Set(CONFUSION_GROUPS.flatMap(group => group.ids));
+    for (const id of SAME_ANSWER_IDS) CONFUSING_IDS.add(id);
+    const CONCEPT_BY_QID = new Map();
+    CONFUSION_GROUPS.forEach(group => group.ids.forEach(n => {
+      if (!CONCEPT_BY_QID.has(n)) CONCEPT_BY_QID.set(n, group);
+    }));
+
     const DECK_DEFINITIONS = [
       // File 1 decks
       { key: "f1_1", group: "f1", name: "P1 · Đề 1", sub: "Câu 1–50", fn: q => q.file === 1 && q.num >= 1 && q.num <= 50 },
@@ -838,8 +897,15 @@
       { key: "cat_pt", group: "topics", name: "Chủ đề · Phân tích / tính toán", sub: "40 câu", fn: q => q.cat === "Phân tích / tính toán" },
     ];
 
+    DECK_DEFINITIONS.push({ key: "conf_all", group: "confusions", name: "Dễ nhầm · Tổng hợp", sub: "Các chủ đề dễ lẫn", fn: q => CONFUSING_IDS.has(q.sourceNum) });
+    DECK_DEFINITIONS.push({ key: "conf_equal", group: "confusions", name: "Cùng đáp án đúng", sub: "Các câu hỏi khác nhau", fn: q => SAME_ANSWER_IDS.has(q.sourceNum) });
+    CONFUSION_GROUPS.forEach(group => {
+      DECK_DEFINITIONS.push({ key: "conf_" + group.key, group: "confusions", name: "Dễ nhầm · " + group.name, sub: "Chủ đề phân biệt", fn: q => group.ids.includes(q.sourceNum) });
+    });
+
     const STORAGE_KEY = "MMT_400_TXT_NEW_EXAM_HISTORY";
     const WRONG_POOL_KEY = "MMT_400_TXT_NEW_WRONG_POOL";
+    const SAVED_WRONG_DECK_KEY = "MMT_400_TXT_NEW_SAVED_WRONG_DECKS_V1";
 
     let selectedDeckKeys = new Set(["f1_1", "f1_2", "f1_3", "f1_4", "f2_1", "f2_2", "f2_3", "f2_4"]);
     let currentQuiz = [];
@@ -849,10 +915,18 @@
 
     let examHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let wrongQuestionIds = new Set(JSON.parse(localStorage.getItem(WRONG_POOL_KEY) || "[]"));
+    let savedWrongDecks = JSON.parse(localStorage.getItem(SAVED_WRONG_DECK_KEY) || "[]");
+    if (!Array.isArray(savedWrongDecks)) savedWrongDecks = [];
+    let currentAttemptFinalized = false;
+    let lastSavedWrongSignature = null;
 
     const gridF1 = document.getElementById("grid-f1");
     const gridF2 = document.getElementById("grid-f2");
     const gridTopics = document.getElementById("grid-topics");
+    const gridConfusions = document.getElementById("grid-confusions");
+    const savedWrongCount = document.getElementById("saved-wrong-count");
+    const savedWrongList = document.getElementById("saved-wrong-list");
+    const btnSaveCurrentWrong = document.getElementById("btn-save-current-wrong");
     const selectedCountLabel = document.getElementById("selected-count-label");
     const selectedDecksLabel = document.getElementById("selected-decks-label");
     const btnStartCount = document.getElementById("btn-start-count");
@@ -927,6 +1001,7 @@
       gridF1.innerHTML = "";
       gridF2.innerHTML = "";
       gridTopics.innerHTML = "";
+      gridConfusions.innerHTML = "";
 
       DECK_DEFINITIONS.forEach(def => {
         const count = questionBank.filter(def.fn).length;
@@ -937,7 +1012,7 @@
           <input type="checkbox" value="${def.key}" ${isChecked ? "checked" : ""}>
           <div class="check-meta">
             <span class="check-name">${def.name}</span>
-            <span class="check-count">${["theory_only", "formula_only"].includes(def.key) ? count + " câu (cả 2 phần)" : def.sub}</span>
+            <span class="check-count">${["theory_only", "formula_only"].includes(def.key) ? count + " câu (cả 2 phần)" : def.group === "confusions" ? count + " câu · " + def.sub : def.sub}</span>
           </div>
         `;
         const cb = label.querySelector("input");
@@ -950,6 +1025,7 @@
 
         if (def.group === "f1") gridF1.appendChild(label);
         else if (def.group === "f2") gridF2.appendChild(label);
+        else if (def.group === "confusions") gridConfusions.appendChild(label);
         else gridTopics.appendChild(label);
       });
 
@@ -978,6 +1054,10 @@
           selectedDeckKeys.add("theory_only");
         } else if (preset === "formula") {
           selectedDeckKeys.add("formula_only");
+        } else if (preset === "confusing") {
+          selectedDeckKeys.add("conf_all");
+        } else if (preset === "equal") {
+          selectedDeckKeys.add("conf_equal");
         }
         renderDeckPicker();
       });
@@ -1022,6 +1102,8 @@
       currentIndex = 0;
       userAnswers = {};
       currentExamName = examName;
+      currentAttemptFinalized = false;
+      lastSavedWrongSignature = null;
       statExamName.textContent = `Đang làm: ${examName}`;
       jumpInput.max = currentQuiz.length;
       renderQuestion();
@@ -1057,6 +1139,9 @@
       let metaHtml = `<span class="badge">${fileLabel} · Câu gốc #${q.sourceNum}</span>`;
       if (q.cat) metaHtml += `<span class="badge">${escapeHtml(q.cat)}</span>`;
       if (q.formula) metaHtml += `<span class="badge formula-tag">Có công thức &amp; cách tính</span>`;
+      const concept = CONCEPT_BY_QID.get(q.sourceNum);
+      const isConfusionExam = currentExamName.includes("Dễ nhầm") || currentExamName.includes("Cùng đáp án");
+      if (isConfusionExam && concept) metaHtml += `<span class="badge">Nhóm: ${escapeHtml(concept.name)}</span>`;
       qMeta.innerHTML = metaHtml;
 
       qTitle.textContent = `[${currentIndex + 1}/${currentQuiz.length}] ${q.question}`;
@@ -1092,6 +1177,9 @@
             </div>
           `;
         }
+        if (isConfusionExam && concept) {
+          htmlContent += `<div class="group-note"><strong>Mẹo phân biệt:</strong> ${escapeHtml(concept.tip)}</div>`;
+        }
         answerBox.innerHTML = htmlContent;
       } else {
         answerBox.style.display = "none";
@@ -1117,7 +1205,93 @@
       renderQuestion();
     }
 
+    function currentWrongQuestions() {
+      return currentQuiz.filter((q, i) => userAnswers[i] && !userAnswers[i].isCorrect);
+    }
+
+    function saveWrongDeckFromCurrent(showAlert = false) {
+      const mistakes = currentWrongQuestions();
+      if (mistakes.length === 0) {
+        if (showAlert) alert("Đề hiện tại chưa có câu trả lời sai để lưu.");
+        return null;
+      }
+      const ids = [...new Set(mistakes.map(q => q.id))];
+      const signature = ids.slice().sort().join("|");
+      if (signature === lastSavedWrongSignature) {
+        if (showAlert) alert("Nhóm câu sai hiện tại đã được lưu rồi!");
+        return null;
+      }
+      const now = new Date();
+      const when = now.toLocaleString("vi-VN");
+      const saved = {
+        id: "wrongset_" + now.getTime() + "_" + Math.random().toString(36).slice(2, 8),
+        name: "Câu sai · " + currentExamName,
+        when,
+        questionIds: ids
+      };
+      savedWrongDecks.unshift(saved);
+      localStorage.setItem(SAVED_WRONG_DECK_KEY, JSON.stringify(savedWrongDecks));
+      lastSavedWrongSignature = signature;
+      renderSavedWrongDecks();
+      if (showAlert) alert("Đã lưu " + ids.length + " câu sai thành một đề ôn cố định!");
+      return saved;
+    }
+
+    function renderSavedWrongDecks() {
+      savedWrongCount.textContent = savedWrongDecks.length;
+      savedWrongList.innerHTML = "";
+      if (savedWrongDecks.length === 0) {
+        savedWrongList.innerHTML = '<div class="empty-history">Chưa có đề câu sai nào được lưu. Làm bài và bấm “Nộp đề” để tự động tạo.</div>';
+        return;
+      }
+      savedWrongDecks.forEach(deck => {
+        const activeIds = new Set(deck.questionIds);
+        const foundCount = questionBank.filter(q => activeIds.has(q.id)).length;
+        const item = document.createElement("div");
+        item.className = "saved-deck-row";
+        const details = document.createElement("div");
+        details.style.flex = "1";
+        details.style.minWidth = "180px";
+        const title = document.createElement("div");
+        title.className = "deck-title";
+        title.textContent = deck.name;
+        const info = document.createElement("div");
+        info.className = "deck-info";
+        info.textContent = deck.when + " · " + foundCount + " câu sai được giữ nguyên";
+        details.append(title, info);
+        const controls = document.createElement("div");
+        controls.className = "saved-deck-controls";
+        const open = document.createElement("button");
+        open.className = "btn primary";
+        open.textContent = "Làm lại " + foundCount + " câu";
+        open.disabled = foundCount === 0;
+        open.addEventListener("click", () => {
+          const questions = questionBank.filter(q => activeIds.has(q.id));
+          initQuiz(questions, "Đề câu sai đã lưu · " + deck.when + " (" + questions.length + " câu)");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        const remove = document.createElement("button");
+        remove.className = "btn danger";
+        remove.textContent = "Xóa đề";
+        remove.addEventListener("click", () => {
+          if (!confirm("Xóa riêng đề câu sai này? Các đề khác và lịch sử sẽ được giữ nguyên.")) return;
+          savedWrongDecks = savedWrongDecks.filter(x => x.id !== deck.id);
+          localStorage.setItem(SAVED_WRONG_DECK_KEY, JSON.stringify(savedWrongDecks));
+          renderSavedWrongDecks();
+        });
+        controls.append(open, remove);
+        item.append(details, controls);
+        savedWrongList.appendChild(item);
+      });
+    }
+
+    btnSaveCurrentWrong.addEventListener("click", () => saveWrongDeckFromCurrent(true));
+
     function saveCurrentExamHistory(showAlert = true) {
+      if (currentAttemptFinalized) {
+        if (showAlert) alert("Đề này đã được nộp và lưu lịch sử. Hãy bắt đầu lượt luyện mới nếu muốn nộp lại.");
+        return;
+      }
       const keys = Object.keys(userAnswers);
       if (keys.length === 0) {
         if (showAlert) alert("Bạn chưa làm câu nào để nộp!");
@@ -1148,10 +1322,14 @@
         percentage: pct
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(examHistory));
+      currentAttemptFinalized = true;
+      const savedDeck = saveWrongDeckFromCurrent(false);
       renderHistoryTable();
 
       if (showAlert) {
-        alert(`Đã nộp bài thành công!\nĐúng: ${correct}/${totalQuestions} câu (${pct}%)\nCác câu sai đã được tự động lưu vào kho Ôn Câu Sai.`);
+        const savedMsg = savedDeck ? `\nĐã tạo đề ôn cố định từ ${savedDeck.questionIds.length} câu sai.` :
+          (wrong === 0 ? "\nKhông có câu sai cần lưu." : "\nĐề câu sai này đã được lưu trước đó.");
+        alert(`Đã nộp bài thành công!\nĐúng: ${correct}/${totalQuestions} câu (${pct}%)${savedMsg}\nKho Ôn Câu Sai vẫn hoạt động như cũ.`);
       }
     }
 
@@ -1237,6 +1415,9 @@
 
     document.getElementById("theory-chip-count").textContent = questionBank.filter(q => q.formula === null).length;
     document.getElementById("formula-chip-count").textContent = questionBank.filter(q => q.formula !== null).length;
+    document.getElementById("confusing-chip-count").textContent = CONFUSING_IDS.size;
+    document.getElementById("equal-chip-count").textContent = SAME_ANSWER_IDS.size;
+    renderSavedWrongDecks();
     renderDeckPicker();
     updateWrongBadge();
     renderHistoryTable();
